@@ -64,4 +64,8 @@
     <loc>https://prism-motion.com/projets/hockey.html</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://prism-motion.com/projets/ironman.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

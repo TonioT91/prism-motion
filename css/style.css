@@ -658,19 +658,15 @@ button {
    ========================================================= */
 
 .project-carousel {
-  position: relative;
+  --card-w: min(400px, 74vw);
   margin-top: 40px;
-  margin-inline: auto;
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  border: 1px solid var(--line);
 }
 
-@media (min-width: 768px) {
-  .project-carousel { max-width: 460px; }
+.project-carousel .hero-slides {
+  position: relative;
+  height: calc(var(--card-w) * 1.42);
+  overflow: hidden;
+  touch-action: pan-y;
 }
 
 .projets-cta {
@@ -2526,4 +2522,157 @@ button {
     align-items: center;
     justify-content: space-between;
   }
+}
+
+/* =========================================================
+   Projets en vedette — éventail de cartes
+   ========================================================= */
+
+.project-carousel .hero-slide {
+  inset: 0 auto 0 50%;
+  width: var(--card-w);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #0d0d0d;
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(-50%) scale(0.68);
+  transition: transform 0.7s var(--ease), opacity 0.7s var(--ease);
+  user-select: none;
+}
+
+.project-carousel .hero-slide.is-prev,
+.project-carousel .hero-slide.is-next {
+  opacity: 0.5;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.project-carousel .hero-slide.is-prev { transform: translateX(-128%) scale(0.84); }
+.project-carousel .hero-slide.is-next { transform: translateX(28%) scale(0.84); }
+
+.project-carousel .hero-slide.is-active {
+  opacity: 1;
+  z-index: 3;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Fond flouté tiré de la photo : la photo reste entière, sans bandes noires */
+.project-carousel .hero-slide-media::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: var(--slide-bg) center / cover no-repeat;
+  filter: blur(28px) brightness(0.55);
+}
+
+.project-carousel .hero-slide-media { overflow: hidden; }
+.project-carousel .hero-slide-media img { position: relative; }
+
+.project-carousel .hero-slide-scrim {
+  background: linear-gradient(0deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.35) 30%, rgba(10,10,10,0) 55%);
+}
+
+.project-carousel .project-carousel-content {
+  padding: 26px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease), visibility 0.4s;
+}
+
+.project-carousel .is-active .project-carousel-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.carousel-controls .carousel-arrow {
+  position: static;
+  transform: none;
+  display: inline-flex;
+  flex: 0 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.carousel-controls .carousel-arrow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.carousel-controls .hero-carousel-dots {
+  position: static;
+  gap: 8px;
+}
+
+.carousel-controls .hero-dot {
+  position: relative;
+  overflow: hidden;
+  width: 24px;
+  height: 15px; /* zone de clic plus haute que le trait */
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 3px no-repeat;
+  cursor: pointer;
+  transition: width var(--dur-med) var(--ease);
+}
+
+.carousel-controls .hero-dot.is-active {
+  width: 56px;
+}
+
+.carousel-controls .hero-dot.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 100%;
+  height: 3px;
+  background: var(--text);
+  transform-origin: left;
+}
+
+.project-carousel.is-playing .hero-dot.is-active::after {
+  animation: carousel-progress 5s linear both;
+}
+
+@keyframes carousel-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* =========================================================
+   Ailleurs — bande à flèches et glisser
+   ========================================================= */
+
+.highlights-item { width: 250px; }
+
+@media (min-width: 768px) {
+  .highlights-item { width: 300px; }
+}
+
+.highlights-item img {
+  transition: transform 0.6s var(--ease);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.highlights-item:hover img { transform: scale(1.06); }
+
+.highlights-track { cursor: grab; }
+.highlights-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel .hero-slide,
+  .project-carousel .project-carousel-content,
+  .highlights-item img { transition: none; }
 }

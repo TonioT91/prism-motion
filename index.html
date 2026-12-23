@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" href="assets/favicon/favicon-32.png" sizes="32x32" />
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
-<link rel="stylesheet" href="css/style.css?v=32" />
+<link rel="stylesheet" href="css/style.css?v=33" />
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -211,22 +211,25 @@
     if (!pool || !pool.length) return;
     img.src = pool[Math.floor(Math.random() * pool.length)];
     img.alt = ALT[key] || img.alt;
+    img.draggable = false;
+    img.parentElement.style.setProperty("--slide-bg", 'url("' + img.src + '")');
   });
 })();
         </script>
 
+        <div class="carousel-controls">
         <button class="carousel-arrow carousel-arrow--prev" id="project-prev" aria-label="Projet précédent">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6" /></svg>
         </button>
-        <button class="carousel-arrow carousel-arrow--next" id="project-next" aria-label="Projet suivant">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6" /></svg>
-        </button>
-
         <div class="hero-carousel-dots" id="project-dots">
           <button class="hero-dot is-active" data-index="0" aria-label="Projet 1 : Ironman Vichy"></button>
           <button class="hero-dot" data-index="1" aria-label="Projet 2 : Les Ours de Villard-de-Lans"></button>
           <button class="hero-dot" data-index="2" aria-label="Projet 3 : Val"></button>
           <button class="hero-dot" data-index="3" aria-label="Projet 4 : Tour de France"></button>
+        </div>
+        <button class="carousel-arrow carousel-arrow--next" id="project-next" aria-label="Projet suivant">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6" /></svg>
+        </button>
         </div>
       </div>
 
@@ -467,7 +470,7 @@
         <p class="section-body">Randonnée en montagne, spectacle de feu, plongée : quelques images glanées en dehors du terrain.</p>
       </div>
 
-      <div class="highlights-track reveal-group">
+      <div class="highlights-track reveal-group" id="highlights-track">
         <div class="highlights-item reveal">
           <img src="assets/photos/highlights/highlight-01.jpg" alt="Chamois sur une paroi rocheuse en montagne" loading="lazy" />
           <span class="highlights-tag">Rando & faune</span>
@@ -517,6 +520,14 @@
           <span class="highlights-tag">Plongée</span>
         </div>
       </div>
+      <div class="carousel-controls">
+        <button class="carousel-arrow" data-scroll="-1" aria-label="Photos précédentes">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6" /></svg>
+        </button>
+        <button class="carousel-arrow" data-scroll="1" aria-label="Photos suivantes">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6" /></svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -565,6 +576,6 @@
   <svg class="icon" viewBox="0 0 24 24" fill="url(#instagram-gradient)"><path d="M16 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-8a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5zm-4 5a4 4 0 0 0 -3.995 3.8l-.005 .2a4 4 0 1 0 4 -4m4.5 -1.5a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1" /></svg>
 </a>
 
-<script src="js/main.js?v=25"></script>
+<script src="js/main.js?v=33"></script>
 </body>
 </html>

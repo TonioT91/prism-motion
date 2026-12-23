@@ -63,10 +63,41 @@
     let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
     if (activeIndex < 0) activeIndex = 0;
     let timer = null;
+    const stage = container.querySelector(".project-carousel");
+    const track = container.querySelector(".hero-slides");
+
+    // Glisser au doigt ou à la souris, clic sur une carte de côté
+    let startX = null;
+    let swiped = false;
+    if (track) {
+      track.addEventListener("pointerdown", (e) => { startX = e.clientX; swiped = false; });
+      track.addEventListener("pointerup", (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) < 40) return;
+        swiped = true;
+        goToSlide(activeIndex + (dx < 0 ? 1 : -1));
+        startAutoplay();
+      });
+      track.addEventListener("click", (e) => {
+        if (swiped) { e.preventDefault(); swiped = false; return; }
+        const i = slides.indexOf(e.target.closest(".hero-slide"));
+        if (i < 0 || i === activeIndex) return;
+        e.preventDefault();
+        goToSlide(i);
+        startAutoplay();
+      });
+    }
 
     function goToSlide(index) {
       activeIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === activeIndex));
+      const n = slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === activeIndex);
+        slide.classList.toggle("is-next", i === (activeIndex + 1) % n);
+        slide.classList.toggle("is-prev", n > 2 && i === (activeIndex - 1 + n) % n);
+      });
       dots.forEach((dot, i) => dot.classList.toggle("is-active", i === activeIndex));
       slides.forEach((slide, i) => {
         const video = slide.querySelector("video");
@@ -80,6 +111,11 @@
       if (reduceMotion) return;
       stopAutoplay();
       timer = window.setInterval(() => goToSlide(activeIndex + 1), autoplayMs);
+      if (stage) {
+        stage.classList.remove("is-playing");
+        void stage.offsetWidth; // relance la barre de progression
+        stage.classList.add("is-playing");
+      }
     }
 
     function stopAutoplay() {
@@ -87,6 +123,7 @@
         window.clearInterval(timer);
         timer = null;
       }
+      if (stage) stage.classList.remove("is-playing");
     }
 
     dots.forEach((dot, i) => {
@@ -111,16 +148,45 @@
       });
     }
 
-    container.addEventListener("mouseenter", stopAutoplay);
-    container.addEventListener("mouseleave", startAutoplay);
-    container.addEventListener("focusin", stopAutoplay);
-    container.addEventListener("focusout", startAutoplay);
+    (stage || container).addEventListener("mouseenter", stopAutoplay);
+    (stage || container).addEventListener("mouseleave", startAutoplay);
+    (stage || container).addEventListener("focusin", stopAutoplay);
+    (stage || container).addEventListener("focusout", startAutoplay);
 
     goToSlide(activeIndex);
     startAutoplay();
   }
 
   initCarousel(document.getElementById("projets"), 5000);
+
+  /* ---------------------------------------------------------
+     Bande "Ailleurs" : flèches et glisser à la souris
+     --------------------------------------------------------- */
+  const strip = document.getElementById("highlights-track");
+  if (strip) {
+    strip.parentElement.querySelectorAll("[data-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        strip.scrollBy({
+          left: Number(btn.dataset.scroll) * strip.clientWidth * 0.8,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      });
+    });
+
+    let from = null;
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      from = { x: e.clientX, left: strip.scrollLeft };
+      strip.classList.add("is-dragging");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (from) strip.scrollLeft = from.left - (e.clientX - from.x);
+    });
+    window.addEventListener("pointerup", () => {
+      from = null;
+      strip.classList.remove("is-dragging");
+    });
+  }
 
   /* ---------------------------------------------------------
      Circular gallery (project pages)

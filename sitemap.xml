@@ -68,4 +68,8 @@
     <loc>https://prism-motion.com/projets/ironman.html</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://prism-motion.com/mentions-legales.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>

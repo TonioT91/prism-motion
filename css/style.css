@@ -2676,3 +2676,10 @@ button {
   .project-carousel .project-carousel-content,
   .highlights-item img { transition: none; }
 }
+
+/* Mentions légales */
+.legal { max-width: 760px; }
+.legal h2 { font-size: 20px; margin: 40px 0 12px; }
+.legal h2:first-child { margin-top: 0; }
+.legal p { color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
+.legal a, .footer-bottom a { color: inherit; text-decoration: underline; }

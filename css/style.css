@@ -2678,8 +2678,16 @@ button {
 }
 
 /* Mentions légales */
-.legal { max-width: 760px; }
+.legal > * { max-width: 760px; }
 .legal h2 { font-size: 20px; margin: 40px 0 12px; }
 .legal h2:first-child { margin-top: 0; }
 .legal p { color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
 .legal a, .footer-bottom a { color: inherit; text-decoration: underline; }
+
+/* Fenêtres moyennes : pas la place pour un nom centré,
+   il se range à côté du logo pour ne plus chevaucher le menu. */
+@media (min-width: 640px) and (max-width: 1099.98px) {
+  .nav .wrap { justify-content: flex-start; gap: 14px; }
+  .nav-logo-text { position: static; transform: none; flex-shrink: 0; font-size: 18px; }
+  .nav .nav-links { flex: 0 1 auto; gap: 16px; }
+}
